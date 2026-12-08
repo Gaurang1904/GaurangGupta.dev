@@ -12,7 +12,7 @@ export function AboutSection() {
     >
       <div style={{ gridColumn: "span 3" }}>
         <h2 className="text-h2" style={{ maxWidth: 600, userSelect: "none" }}>
-          Hi, I'm Gaurang, an AI/ML and blockchain engineer who loves building
+          Hi, I'm Gaurang, an AI engineer who turns business requirements into
           systems that ship
         </h2>
       </div>
@@ -31,9 +31,9 @@ export function AboutSection() {
           className="text-body"
           style={{ maxWidth: 400, color: "var(--color-text-primary)" }}
         >
-          I build LLM infrastructure, RAG systems and EVM smart contracts — with
-          hands-on work across time-series market prediction, retrieval and
-          ranking, DeFi protocols, and multi-chain wallet architecture.
+          I build LLM infrastructure, agentic tooling and RAG systems — from a
+          production multi-tenant CRM to an MCP-native gateway that lets AI
+          agents transact across 10+ chains.
         </p>
 
         <a

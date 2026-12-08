@@ -65,8 +65,7 @@ export function Navigation({ theme, onToggle }: NavigationProps) {
         >
           ↳
         </span>
-        {/* Text — single string per MCP: "AI/ML & BLOCKCHAIN ENGINEER OPEN TO REMOTE / RELOCATE"
-            We break it visually at the natural mid-point */}
+        {/* Text broken visually at the natural mid-point */}
         <span
           style={{
             fontFamily: "var(--font-inter)",
@@ -76,7 +75,7 @@ export function Navigation({ theme, onToggle }: NavigationProps) {
             color: "var(--color-text-primary)",
           }}
         >
-          AI/ML &amp; BLOCKCHAIN ENGINEER
+          AI ENGINEER · LLM SYSTEMS &amp; AGENTS
           <br />
           OPEN TO REMOTE / RELOCATE
         </span>

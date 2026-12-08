@@ -99,14 +99,14 @@ const circle = (extra: React.CSSProperties): React.CSSProperties => ({
   └─────────────────────────┴──────────┴────────────┴────────────────┘
 */
 const ITEMS: React.ReactNode[] = [
-  /* 1 — AI/ML ENGINEER: borderRadius=100px, padding=20px 40px, 32px */
+  /* 1 — AI ENGINEER: borderRadius=100px, padding=20px 40px, 32px */
   <div style={pill({ padding: "20px 40px", borderRadius: 100, fontSize: 32 })}>
-    AI/ML ENGINEER
+    AI ENGINEER
   </div>,
 
-  /* 2 — BLOCKCHAIN ENGINEER: borderRadius=100px, padding=20px 40px, 32px */
+  /* 2 — LLM SYSTEMS: borderRadius=100px, padding=20px 40px, 32px */
   <div style={pill({ padding: "20px 40px", borderRadius: 100, fontSize: 32 })}>
-    BLOCKCHAIN ENGINEER
+    LLM SYSTEMS
   </div>,
 
   /* 3 — RAG + 22×22 dot: borderRadius=16px, padding=20px 30px, gap=15px */

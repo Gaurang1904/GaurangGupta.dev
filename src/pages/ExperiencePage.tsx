@@ -41,20 +41,42 @@ export function ExperiencePage() {
           }}
         >
           <div style={{ gridColumn: "span 4" }}>
-            <img
-              src="/tychi-logo.png"
-              alt={exp.company}
-              style={{
-                width: 72,
-                height: 72,
-                objectFit: "cover",
-                borderRadius: 14,
-                background: "#000",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                display: "block",
-                marginBottom: 28,
-              }}
-            />
+            {exp.logo ? (
+              <img
+                src={exp.logo}
+                alt={exp.company}
+                style={{
+                  width: 72,
+                  height: 72,
+                  objectFit: "cover",
+                  borderRadius: 14,
+                  background: "#000",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  display: "block",
+                  marginBottom: 28,
+                }}
+              />
+            ) : (
+              <div
+                style={{
+                  width: 72,
+                  height: 72,
+                  borderRadius: 14,
+                  background: "#000",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#fff",
+                  fontFamily: "var(--font-inter)",
+                  fontSize: 32,
+                  fontWeight: 600,
+                  marginBottom: 28,
+                }}
+              >
+                {exp.company.charAt(0)}
+              </div>
+            )}
             <p className="text-h3" style={{ color: "var(--color-text-secondary)", marginBottom: 12 }}>
               {exp.period}
             </p>

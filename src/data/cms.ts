@@ -85,15 +85,15 @@ export const worksItems: WorksItem[] = [
     id: "work-memory",
     slug: "work-memory",
     title: "Work Memory System",
-    category: "AI / RAG",
+    category: "Agentic RAG",
     date: "2025",
     overview:
-      "Document-grounded RAG over structured work data, returning grounded, cited answers.",
+      "A LangGraph agent that routes across structured and unstructured data, returning cited answers — or an honest \"no evidence found\" instead of hallucinating.",
     description:
-      "<p>A retrieval system over structured work data with PDF/DOCX ingestion and Gemini embeddings. Intent-aware reranking and deduplication handle temporal and experience-based queries, returning grounded, cited answers backed by retrieval-quality evaluation.</p>",
-    services: "<p>Python · FastAPI<br/>RAG · pgvector<br/>Gemini Embeddings</p>",
+      "<p>A LangGraph agent with tool-based routing across structured and unstructured data — deterministic SQL lookups for facts, and pgvector embedding search over chunked PDF documents. It returns grounded, cited answers and honest \"no evidence found\" responses instead of hallucinations.</p>",
+    services: "<p>Python · FastAPI<br/>LangGraph · pgvector<br/>Gemini</p>",
     role: "<p>Design &amp; Engineering</p>",
-    stack: ["python", "fastapi", "postgresql"],
+    stack: ["python", "fastapi", "postgresql", "langchain"],
     thumbnail: null,
     image02: null,
     image03: null,
@@ -102,6 +102,29 @@ export const worksItems: WorksItem[] = [
     image06: null,
     image07: null,
     github: "https://github.com/Gaurang1904/my-work-memory",
+    nextProject: "/crypto-volatility-forecasting",
+  },
+  {
+    id: "crypto-volatility-forecasting",
+    slug: "crypto-volatility-forecasting",
+    title: "Crypto Volatility Forecasting",
+    category: "ML / Forecasting",
+    date: "2025",
+    overview:
+      "An end-to-end pipeline forecasting calibrated 1–7 day crypto price intervals, validated with leakage checks and expanding-window backtesting.",
+    description:
+      "<p>A forecasting pipeline with leakage-free feature engineering that generates calibrated 1–7 day price intervals using LightGBM, XGBoost, LSTM, and DLinear models. Validated with leakage checks, held-out quantile calibration, and expanding-window backtesting across 1,445 out-of-sample forecast origins — achieving 79–80% empirical coverage against an 80% nominal target.</p>",
+    services: "<p>Python · PyTorch<br/>LightGBM · XGBoost<br/>LSTM · DLinear</p>",
+    role: "<p>Design &amp; Engineering</p>",
+    stack: ["python", "pytorch", "pandas", "numpy"],
+    thumbnail: null,
+    image02: null,
+    image03: null,
+    image04: null,
+    image05: null,
+    image06: null,
+    image07: null,
+    github: "https://github.com/Gaurang1904",
     nextProject: "/king-of-the-pot",
   },
   {
@@ -236,25 +259,40 @@ export interface ExperienceItem {
   summary: string
   highlights: string[]
   stack: string
+  logo?: string
 }
 
 export const experiences: ExperienceItem[] = [
   {
-    slug: "tychi-labs",
-    role: "AI/ML & Blockchain Engineer",
-    company: "Tychi Labs",
+    slug: "kgf-developers",
+    role: "Software Developer",
+    company: "KGF Developers",
     location: "Delhi, India",
-    period: "Apr 2025 — Jun 2026",
+    period: "Aug 2026 — Present",
     summary:
-      "Building ML-driven market prediction, retrieval & ranking systems, and multi-chain EVM tooling that lets AI agents transact on-chain.",
+      "Building and running Dealdesk, a multi-tenant B2B sales CRM for Indian SMBs — live in production with a paying customer — as solo founder-developer.",
     highlights: [
-      "Developed an ML-based financial market prediction system over time-series data with feature engineering, generating trading signals at sub-2 second inference latency.",
-      "Built an AI-driven retrieval and ranking system using vector embeddings and semantic similarity search to improve information-retrieval accuracy.",
-      "Designed and evaluated an AI decision-making framework with ensemble-style voting and model-output aggregation.",
-      "Built a recurring-investment system on ERC-3009 permit-based USDC transfers — gasless, signature-authorized automated crypto purchases.",
-      "Built the Agent Execution Interface (AEI): an MCP-native gateway letting AI agents execute EVM transactions across 8 chains with no destination-chain gas — wallet-bound access keys, non-custodial signing, and an x402 payment flow.",
+      "Built and launched Dealdesk, a multi-tenant B2B sales CRM for Indian SMBs, as solo founder-developer — now live in production with a paying customer (a real-estate plot developer), with the product shaped directly around sales users' pipeline workflow.",
+      "Built AI-assisted CSV/Excel imports that map messy client spreadsheets onto the CRM schema, and integrated Meta Lead Ads for automatic lead ingestion with rule-based routing to sales reps.",
+      "Designed, built, and deployed the company website end to end, including on-page SEO.",
     ],
-    stack: "Python · PyTorch · FastAPI · RAG · Solidity · Viem · EVM · MCP",
+    stack: "TypeScript · Next.js · React · PostgreSQL (RLS) · REST APIs",
+  },
+  {
+    slug: "tychi-labs",
+    role: "AI/ML Engineer",
+    company: "Tychi Labs",
+    location: "Remote",
+    period: "Apr 2025 — Present",
+    logo: "/tychi-logo.png",
+    summary:
+      "Building LLM risk-screening, agentic tooling, and multi-chain execution infrastructure that lets AI agents transact safely on-chain.",
+    highlights: [
+      "Built a Python LLM risk-screening service for a prediction-market platform that automates submission triage — classifying by domain, verifying creator legitimacy, auto-rejecting invalid or manipulative markets, and escalating borderline cases to human review.",
+      "Engineered the access-control and signing layer of an MCP-native tool-calling gateway (AEI) that lets AI agents execute transactions across 10+ EVM and non-EVM chains, using least-privilege, per-agent scoped keys and non-custodial signing so agents never hold user private keys.",
+      "Developed a Python market analysis engine that ingests crypto time-series data, computes technical indicators (RSI, MACD, Bollinger Bands), and generates structured signals and risk assessments.",
+    ],
+    stack: "Python · LangGraph · MCP · FastAPI · PyTorch · EVM",
   },
 ]
 
@@ -320,8 +358,13 @@ export const selectedWorks = [
   },
   {
     title: "Work Memory System",
-    tags: "RAG · pgvector · FastAPI",
+    tags: "Agentic RAG · LangGraph · pgvector",
     link: "/work-memory",
+  },
+  {
+    title: "Crypto Volatility Forecasting",
+    tags: "ML · PyTorch · Time-Series",
+    link: "/crypto-volatility-forecasting",
   },
   {
     title: "King of the Pot",
