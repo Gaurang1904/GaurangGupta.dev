@@ -48,9 +48,10 @@ export function ExperiencePage() {
                 style={{
                   width: 72,
                   height: 72,
-                  objectFit: "cover",
+                  objectFit: "contain",
+                  padding: exp.logoBg ? 8 : 0,
                   borderRadius: 14,
-                  background: "#000",
+                  background: exp.logoBg ?? "#000",
                   border: "1px solid rgba(255, 255, 255, 0.1)",
                   display: "block",
                   marginBottom: 28,

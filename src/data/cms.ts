@@ -124,7 +124,7 @@ export const worksItems: WorksItem[] = [
     image05: null,
     image06: null,
     image07: null,
-    github: "https://github.com/Gaurang1904",
+    github: "https://github.com/Gaurang1904/Cryptocurrency-Price-Forecasting",
     nextProject: "/king-of-the-pot",
   },
   {
@@ -260,6 +260,7 @@ export interface ExperienceItem {
   highlights: string[]
   stack: string
   logo?: string
+  logoBg?: string
 }
 
 export const experiences: ExperienceItem[] = [
@@ -269,6 +270,8 @@ export const experiences: ExperienceItem[] = [
     company: "KGF Developers",
     location: "Delhi, India",
     period: "Aug 2026 — Present",
+    logo: "/kgf-logo.webp",
+    logoBg: "#fff",
     summary:
       "Building and running Dealdesk, a multi-tenant B2B sales CRM for Indian SMBs — live in production with a paying customer — as solo founder-developer.",
     highlights: [

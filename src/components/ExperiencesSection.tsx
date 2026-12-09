@@ -51,9 +51,10 @@ export function ExperiencesSection() {
                   style={{
                     width: 44,
                     height: 44,
-                    objectFit: "cover",
+                    objectFit: "contain",
+                    padding: exp.logoBg ? 5 : 0,
                     borderRadius: 10,
-                    background: "#000",
+                    background: exp.logoBg ?? "#000",
                     border: "1px solid rgba(255, 255, 255, 0.1)",
                     display: "block",
                   }}
