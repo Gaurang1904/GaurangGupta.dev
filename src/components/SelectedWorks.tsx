@@ -34,6 +34,7 @@ export function SelectedWorks() {
             title={work.title}
             tags={work.tags}
             link={work.link}
+            thumbnail={work.thumbnail}
             index={i}
           />
         ))}

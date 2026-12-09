@@ -44,7 +44,7 @@ export const worksItems: WorksItem[] = [
     services: "<p>FastAPI · PostgreSQL<br/>Redis · Docker<br/>vLLM · React</p>",
     role: "<p>Design &amp; Engineering</p>",
     stack: ["python", "fastapi", "postgresql", "redis", "docker", "react"],
-    thumbnail: null,
+    thumbnail: "/fluxllm/hero.png",
     image02: null,
     image03: null,
     image04: null,
@@ -94,7 +94,8 @@ export const worksItems: WorksItem[] = [
     services: "<p>Python · FastAPI<br/>LangGraph · pgvector<br/>Gemini</p>",
     role: "<p>Design &amp; Engineering</p>",
     stack: ["python", "fastapi", "postgresql", "langchain"],
-    thumbnail: null,
+    thumbnail: "/work-memory/diagram.svg",
+    heroImage: "/work-memory/diagram.svg",
     image02: null,
     image03: null,
     image04: null,
@@ -117,7 +118,8 @@ export const worksItems: WorksItem[] = [
     services: "<p>Python · PyTorch<br/>LightGBM · XGBoost<br/>LSTM · DLinear</p>",
     role: "<p>Design &amp; Engineering</p>",
     stack: ["python", "pytorch", "pandas", "numpy"],
-    thumbnail: null,
+    thumbnail: "/crypto/forecast-btc.png",
+    heroImage: "/crypto/forecast-btc.png",
     image02: null,
     image03: null,
     image04: null,
@@ -125,6 +127,32 @@ export const worksItems: WorksItem[] = [
     image06: null,
     image07: null,
     github: "https://github.com/Gaurang1904/Cryptocurrency-Price-Forecasting",
+    walkthrough: [
+      {
+        image: "/crypto/coverage.png",
+        title: "Honestly calibrated",
+        caption:
+          "Across 1,445 out-of-sample forecast origins, the 80% intervals land at 79–80% empirical coverage per horizon — calibrated, not overconfident.",
+      },
+      {
+        image: "/crypto/pinball.png",
+        title: "Model bake-off",
+        caption:
+          "Pinball (quantile) loss ranks LightGBM, XGBoost, LSTM and DLinear head-to-head on held-out data, so the best model wins on evidence.",
+      },
+      {
+        image: "/crypto/performance-asset.png",
+        title: "Per-asset breakdown",
+        caption:
+          "Accuracy is split out by coin — BTC, ETH, SOL and more — so no single asset can hide a weak spot behind an average.",
+      },
+      {
+        image: "/crypto/volatility.png",
+        title: "Volatility fit",
+        caption:
+          "Predicted vs. realized volatility — the signal the interval widths are built on — tracked across the backtest window.",
+      },
+    ],
     nextProject: "/king-of-the-pot",
   },
   {
@@ -140,7 +168,8 @@ export const worksItems: WorksItem[] = [
     services: "<p>Solidity · Foundry<br/>Viem · Base<br/>Redis · Socket.io</p>",
     role: "<p>Smart Contracts &amp; Backend</p>",
     stack: ["solidity", "ethereum", "redis", "postgresql"],
-    thumbnail: null,
+    thumbnail: "/king-of-the-pot/diagram.svg",
+    heroImage: "/king-of-the-pot/diagram.svg",
     image02: null,
     image03: null,
     image04: null,
@@ -163,7 +192,8 @@ export const worksItems: WorksItem[] = [
     services: "<p>Solidity · Foundry<br/>Chainlink · OpenZeppelin</p>",
     role: "<p>Smart Contracts</p>",
     stack: ["solidity", "chainlink", "ethereum"],
-    thumbnail: null,
+    thumbnail: "/stablecoin/diagram.svg",
+    heroImage: "/stablecoin/diagram.svg",
     image02: null,
     image03: null,
     image04: null,
@@ -358,25 +388,30 @@ export const selectedWorks = [
     title: "FluxLLM — AI Gateway",
     tags: "LLM Infra · FastAPI · vLLM",
     link: "/fluxllm",
+    thumbnail: "/fluxllm/hero.png",
   },
   {
     title: "Work Memory System",
     tags: "Agentic RAG · LangGraph · pgvector",
     link: "/work-memory",
+    thumbnail: "/work-memory/diagram.svg",
   },
   {
     title: "Crypto Volatility Forecasting",
     tags: "ML · PyTorch · Time-Series",
     link: "/crypto-volatility-forecasting",
+    thumbnail: "/crypto/forecast-btc.png",
   },
   {
     title: "King of the Pot",
     tags: "On-chain Game · Solidity · Base",
     link: "/king-of-the-pot",
+    thumbnail: "/king-of-the-pot/diagram.svg",
   },
   {
     title: "Decentralized Stablecoin",
     tags: "DeFi · Foundry · Chainlink",
     link: "/stablecoin",
+    thumbnail: "/stablecoin/diagram.svg",
   },
 ]

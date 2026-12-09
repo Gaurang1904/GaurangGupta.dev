@@ -121,6 +121,35 @@ body[toggle-theme="dark"] {
   margin-bottom: 8px;
 }
 
+/* ── Project cards (home grid) — thumbnail + hover zoom ── */
+.proj-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.proj-cover-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 18px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  background: rgba(128, 128, 128, 0.06);
+}
+.proj-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.proj-card:hover .proj-cover {
+  transform: scale(1.05);
+}
+.proj-card:hover h3 {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
 /* ── Stack grid — hover spotlight behind each logo ── */
 .stack-tile {
   position: relative;
