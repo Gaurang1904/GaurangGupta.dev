@@ -5,8 +5,6 @@
     </marker>
   </defs>
   <rect width="1200" height="675" fill="#141414"/>
-  <text x="60" y="66" fill="#e6e6e4" font-size="30" font-weight="600">Over-collateralized USD stablecoin</text>
-  <text x="60" y="98" fill="#8a94a3" font-size="18">Crypto collateral backs a USD-pegged coin; Chainlink feeds keep the system solvent.</text>
 
   <!-- collateral -->
   <g font-size="16">

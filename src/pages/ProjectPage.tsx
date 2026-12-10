@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useRef, type ReactNode } from "react"
 import { useParams, Link } from "react-router-dom"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { worksItems } from "../data/cms"
@@ -74,10 +74,50 @@ function WalkStep({
   )
 }
 
+/* A result chart: the finding first, then the whole chart on a light card
+   (no browser frame or parallax, so nothing gets cropped). */
+function Figure({ step, index, reverse }: { step: { image: string; title: string; caption: string }; index: number; reverse: boolean }) {
+  return (
+    <motion.figure
+      className={reverse ? "result reverse" : "result"}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, ease: EASE }}
+    >
+      <figcaption>
+        <span className="feature-num">{String(index + 1).padStart(2, "0")}</span>
+        <h3 className="text-h2" style={{ fontSize: 30, marginBottom: 14 }}>{step.title}</h3>
+        <p className="text-body" style={{ color: "var(--color-text-secondary)" }}>{step.caption}</p>
+      </figcaption>
+      <div className="result-card">
+        <img src={step.image} alt={step.title} loading="lazy" />
+      </div>
+    </motion.figure>
+  )
+}
+
+function CaseRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <motion.section
+      className="case-row"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, ease: EASE }}
+    >
+      <h2 className="case-label">{label}</h2>
+      <div className="case-body text-body">{children}</div>
+    </motion.section>
+  )
+}
+
+const List = ({ items }: { items: string[] }) => (
+  <ul>{items.map((t, i) => <li key={i}>{t}</li>)}</ul>
+)
+
 export function ProjectPage() {
   const { slug } = useParams<{ slug: string }>()
-  const { scrollY } = useScroll()
-  const heroY = useTransform(scrollY, [0, 600], [0, 90])
   const project = worksItems.find((w) => w.slug === slug)
 
   if (!project) {
@@ -94,7 +134,7 @@ export function ProjectPage() {
     )
   }
 
-  const hero = project.heroImage || project.thumbnail
+  const hero = project.heroImage ?? project.thumbnail  // heroImage "" = no hero
 
   return (
     <div className="page">
@@ -125,7 +165,7 @@ export function ProjectPage() {
               {project.category} — {project.date}
             </p>
             <h1 className="text-h1">{project.title}</h1>
-            <a
+            {project.github && <a
               href={project.github}
               target="_blank"
               rel="noreferrer"
@@ -135,7 +175,7 @@ export function ProjectPage() {
               onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.opacity = "1")}
             >
               View on GitHub ↗
-            </a>
+            </a>}
           </div>
           <div style={{ gridColumn: "span 2" }}>
             <p className="text-h3" style={{ color: "var(--color-text-secondary)", marginBottom: 8 }}>
@@ -148,71 +188,44 @@ export function ProjectPage() {
           </div>
         </motion.div>
 
-        {/* Hero image — fade-in + scroll parallax */}
+        {/* Hero image — full-width banner */}
         {hero && (
-          <div
-            style={{
-              overflow: "hidden",
-              borderRadius: 14,
-              maxWidth: 920,
-              margin: "0 auto 15px",
-              boxShadow: "0 50px 100px -50px rgba(0, 0, 0, 0.6)",
-            }}
-          >
+          <div className="hero-banner">
             <motion.img
               src={hero}
               alt={project.title}
               initial={{ opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, ease: EASE }}
-              style={{ width: "100%", display: "block", y: heroY }}
+              // diagrams are shown whole; screenshots/photos fill the banner
+              style={{ objectFit: hero.endsWith(".svg") ? "contain" : "cover" }}
             />
           </div>
         )}
 
-        {/* Overview */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55, ease: EASE }}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(6, 1fr)",
-            gap: 15,
-            padding: "60px 0",
-          }}
-        >
-          <p className="text-h3" style={{ color: "var(--color-text-secondary)", gridColumn: "span 2" }}>
-            Overview
-          </p>
-          <div
-            className="text-body"
-            style={{ gridColumn: "span 4" }}
-            dangerouslySetInnerHTML={{ __html: project.description }}
-          />
-        </motion.div>
-
-        {/* Stack */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55, ease: EASE }}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(6, 1fr)",
-            gap: 15,
-            padding: "20px 0 60px",
-          }}
-        >
-          <p className="text-h3" style={{ color: "var(--color-text-secondary)", gridColumn: "span 2" }}>
-            Stack
-          </p>
-          <div style={{ gridColumn: "span 4" }}>
-            <StackGrid icons={project.stack} />
-          </div>
-        </motion.div>
+        {/* Case study: label column on the left, content on the right */}
+        <div className="case" style={{ marginTop: 60 }}>
+          <CaseRow label="Overview">
+            <div dangerouslySetInnerHTML={{ __html: project.description }} />
+          </CaseRow>
+          {project.story && (
+            <>
+              <CaseRow label="Challenge"><p>{project.story.challenge}</p></CaseRow>
+              <CaseRow label="What I did"><List items={project.story.did} /></CaseRow>
+              <CaseRow label="Key decisions"><List items={project.story.decisions} /></CaseRow>
+              <CaseRow label="Impact"><List items={project.story.impact} /></CaseRow>
+            </>
+          )}
+          <CaseRow label="Stack"><StackGrid icons={project.stack} /></CaseRow>
+          {(project.github || project.live) && (
+            <CaseRow label="Links">
+              <p className="case-links">
+                {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live site ↗</a>}
+                {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+              </p>
+            </CaseRow>
+          )}
+        </div>
 
         {/* Walkthrough — what it is / how to use */}
         {project.walkthrough && (
@@ -225,11 +238,15 @@ export function ProjectPage() {
               transition={{ duration: 0.5, ease: EASE }}
               style={{ color: "var(--color-text-secondary)" }}
             >
-              How it works
+              {project.results ? "Results" : "How it works"}
             </motion.p>
-            {project.walkthrough.map((step, i) => (
-              <WalkStep key={i} step={step} index={i} reverse={i % 2 === 1} />
-            ))}
+            {project.walkthrough.map((step, i) =>
+              project.results ? (
+                <Figure key={i} step={step} index={i} reverse={i % 2 === 1} />
+              ) : (
+                <WalkStep key={i} step={step} index={i} reverse={i % 2 === 1} />
+              )
+            )}
           </div>
         )}
 

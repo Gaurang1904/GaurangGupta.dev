@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { NextPageScroll } from "./NextPageScroll"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import { worksItems, experiences } from "../data/cms"
 import { scrollToId } from "./SmoothScroll"
@@ -19,12 +20,14 @@ interface Props {
 type Layer = { id: string; label: string; depth: number }
 
 /* Pages without explicit [data-layer] tags fall back to their headings. */
+let layerSeq = 0 // ids stay unique even as elements come and go
+
 function collectLayers(root: HTMLElement): Layer[] {
   let els = root.querySelectorAll<HTMLElement>("[data-layer]")
   const tagged = els.length > 0
   if (!tagged) els = root.querySelectorAll<HTMLElement>("h1, h2, h3")
-  return Array.from(els).map((el, i) => {
-    if (!el.id) el.id = `layer-${i}`
+  return Array.from(els).map((el) => {
+    if (!el.id) el.id = `layer-${layerSeq++}`
     const label = tagged ? el.dataset.layer! : el.textContent!.trim().slice(0, 60)
     const depth = tagged ? Number(el.dataset.depth ?? 0) : el.tagName === "H3" ? 1 : 0
     return { id: el.id, label, depth }
@@ -103,7 +106,7 @@ function Icon({ name }: { name: IconName }) {
 
 const pages: { to: string; label: string; icon: IconName; depth: number; hash?: boolean }[] = [
   { to: "/", label: "Home", icon: "home", depth: 0 },
-  { to: "/#projects", label: "Projects", icon: "folder", depth: 0, hash: true },
+  { to: "/projects", label: "Projects", icon: "folder", depth: 0 },
   ...worksItems.map((w) => ({ to: `/${w.slug}`, label: w.title.split(" — ")[0], icon: "file" as IconName, depth: 1 })),
   { to: "/#experience", label: "Experience", icon: "briefcase", depth: 0, hash: true },
   ...experiences.map((e) => ({ to: `/experience/${e.slug}`, label: e.company, icon: "file" as IconName, depth: 1 })),
@@ -283,6 +286,7 @@ export function CanvasShell({ theme, onToggle, children }: Props) {
         <Rulers />
         <main className="cv-canvas" style={{ zoom: tools.zoom }}>
           {children}
+          <NextPageScroll />
         </main>
         <Ink t={tools} />
         <XRay on={tools.tool === "xray"} />

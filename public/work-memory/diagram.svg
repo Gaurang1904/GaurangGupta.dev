@@ -5,9 +5,6 @@
     </marker>
   </defs>
   <rect width="1200" height="675" fill="#141414"/>
-  <!-- title -->
-  <text x="60" y="66" fill="#e6e6e4" font-size="30" font-weight="600">Agentic RAG — tool-routed retrieval</text>
-  <text x="60" y="98" fill="#8a94a3" font-size="18">A LangGraph agent routes each query to the right source, then grounds its answer.</text>
 
   <!-- accent key -->
   <g font-size="16">

@@ -952,7 +952,7 @@ body[toggle-theme="light"] .cv-msg { background: var(--cv-panel); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left top;
+  object-position: center;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .cv-feature-shot:hover img { transform: scale(1.03); }
@@ -1186,3 +1186,93 @@ body[toggle-theme="light"] .cv-music-card { box-shadow: 0 0 0 1px rgba(0, 0, 0, 
 .cv-spotify { position: absolute; top: 0; right: 0; width: 300px; height: 80px; opacity: 0; pointer-events: none; z-index: -1; }
 .cv-msg-error { font-size: 13px; color: var(--cv-accent); }
 .cv-msg-ok { font-size: 13px; color: var(--color-text-primary); }
+
+/* ── Project case study: mono label column + content ── */
+.case { border-top: 1px solid var(--color-line); }
+.case-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) 2fr;
+  gap: 15px;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.case-label {
+  font: 500 13px/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+.case-body { line-height: 1.45em; }
+.case-body p + p { margin-top: 0.8em; }
+.case-body ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.case-body li { position: relative; padding-left: 22px; }
+.case-body li::before { content: "—"; position: absolute; left: 0; color: var(--color-text-secondary); }
+.case-links { display: flex; gap: 24px; flex-wrap: wrap; }
+.case-links a { text-decoration: underline; text-underline-offset: 4px; }
+.case-links a:hover { color: var(--cv-accent); }
+@media (max-width: 720px) {
+  .case-row { grid-template-columns: 1fr; gap: 12px; padding: 32px 0; }
+  .case-body { font-size: 17px; }
+}
+
+/* ── Project results: finding beside a chart, alternating sides ── */
+.result { margin: 0; display: flex; gap: 56px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.result.reverse { flex-direction: row-reverse; }
+.result figcaption { flex: 1 1 30%; min-width: 250px; max-width: 420px; }
+.result-card {
+  flex: 1 1 50%;
+  min-width: 280px;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.6);
+}
+.result-card img { width: 100%; height: auto; display: block; }
+
+/* ── Project hero: full-bleed banner (cancels the section's 64px side padding) ── */
+.hero-banner { overflow: hidden; margin: 0 -64px 15px; background: #141414; }
+.hero-banner img { display: block; width: 100%; max-height: 72vh; object-position: top; }
+
+/* ── Experience: workstreams + stack chips ── */
+.work-list { display: grid; gap: 44px; }
+.work-num { display: block; font: 500 13px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--cv-accent); margin-bottom: 10px; }
+.work-title { font-size: 26px; line-height: 1.2; font-weight: 500; margin: 0 0 6px; }
+.work-sum { color: var(--color-text-secondary); margin: 0 0 16px; }
+.work ul { gap: 10px; font-size: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 7px 14px; border: 1px solid var(--color-line); border-radius: 999px; font-size: 15px; }
+
+/* ── Hide the page scrollbar (scrolling still works; the rulers show position) ── */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+
+/* ── Keep-scrolling run-out into the next page ── */
+.next-page { height: 100vh; display: flex; align-items: center; justify-content: center; }
+.next-page-hint { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.next-page-hint p { margin: 0; font-family: var(--font-inter); font-size: clamp(22px, 2.4vw, 32px); color: var(--color-text-secondary); text-align: center; }
+.next-page-bar { width: 140px; height: 2px; border-radius: 2px; background: var(--color-line); overflow: hidden; }
+.next-page-bar span { display: block; height: 100%; background: var(--cv-accent); transform-origin: left; }
+
+/* ── Projects page: grid of large cards ── */
+.cv-works-page { padding: 80px 100px 40px; font-family: var(--font-inter); }
+.cv-works-h { font-size: 28px; font-weight: 600; margin: 0 0 32px; }
+.cv-works { max-width: 1300px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.cv-work { display: block; color: inherit; text-decoration: none; }
+.cv-work-shot {
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141414;
+  border: 1px solid var(--color-line);
+}
+.cv-work-shot img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.cv-work-shot.is-diagram img { object-fit: contain; object-position: center; }
+.cv-work:hover .cv-work-shot img { transform: scale(1.03); }
+.cv-work-meta { display: flex; justify-content: space-between; gap: 16px; padding: 12px 2px 0; font-size: 14px; }
+.cv-work-tags { color: var(--color-text-secondary); text-align: right; }
+@media (max-width: 900px) {
+  .cv-works-page { padding: 60px 24px 40px; }
+  .cv-works { grid-template-columns: 1fr; }
+}
