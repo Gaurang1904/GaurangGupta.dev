@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gaurang Gupta — AI Engineer · LLM Systems &amp; Agents</title>
-    <meta name="description" content="AI engineer building LLM infrastructure, agentic tooling, and RAG systems — from production CRMs to MCP-native multi-chain gateways." />
+    <title>Gaurang Gupta — Software Engineer · AI, Data, Backend &amp; Blockchain</title>
+    <meta name="description" content="Software engineer working across AI, data science, backend and blockchain: voice and LLM agents, RAG, data analysis and ML, backend APIs, full-stack apps and smart contracts." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,6 +13,11 @@
     />
   </head>
   <body>
+    <!-- Netlify finds forms by scanning the deployed HTML; this hidden copy registers the
+         React message panel's "contact" form so its submissions are accepted. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="email" /><textarea name="message"></textarea><input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -24,6 +24,11 @@ const LABELS: Record<string, string> = {
   pytorch: "PyTorch",
   tensorflow: "TensorFlow",
   uniswap: "Uniswap",
+  nextjs: "Next.js",
+  drizzle: "Drizzle ORM",
+  postgresjs: "postgres.js",
+  zod: "Zod",
+  meta: "Meta Graph API",
 }
 
 export function StackGrid({ icons }: { icons: string[] }) {
@@ -35,8 +40,11 @@ export function StackGrid({ icons }: { icons: string[] }) {
         gap: 8,
       }}
     >
-      {icons.map((name) => (
-        <div key={name} className="stack-tile">
+      {icons.map((entry) => {
+        // "icon:Custom label" overrides the default label, e.g. "nodejs:Node.js 24"
+        const [name, label] = entry.split(":")
+        return (
+        <div key={entry} className="stack-tile">
           <div className="stack-hl" />
           <img
             src={`/skills/${name}.svg`}
@@ -47,10 +55,11 @@ export function StackGrid({ icons }: { icons: string[] }) {
             className="text-body"
             style={{ position: "relative", zIndex: 1, fontSize: 14, whiteSpace: "nowrap" }}
           >
-            {LABELS[name] ?? name}
+            {label ?? LABELS[name] ?? name}
           </span>
         </div>
-      ))}
+        )
+      })}
     </div>
   )
 }

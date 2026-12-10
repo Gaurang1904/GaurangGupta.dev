@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="wm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#141414"/>
+
+  <!-- accent key -->
+  <g font-size="16">
+    <rect x="60" y="300" width="190" height="86" rx="12" fill="#1d1d1d" stroke="#333"/>
+    <text x="155" y="338" fill="#e6e6e4" font-size="18" text-anchor="middle">User query</text>
+    <text x="155" y="362" fill="#8a94a3" text-anchor="middle">natural language</text>
+  </g>
+
+  <!-- agent router (accent) -->
+  <g>
+    <rect x="300" y="268" width="220" height="150" rx="14" fill="#13262f" stroke="#4ea8de" stroke-width="1.5"/>
+    <text x="410" y="330" fill="#9bd4f5" font-size="20" font-weight="600" text-anchor="middle">LangGraph</text>
+    <text x="410" y="356" fill="#9bd4f5" font-size="20" font-weight="600" text-anchor="middle">Agent</text>
+    <text x="410" y="388" fill="#8a94a3" font-size="15" text-anchor="middle">intent-based routing</text>
+  </g>
+
+  <!-- branch: facts -->
+  <g font-size="16">
+    <rect x="590" y="150" width="270" height="120" rx="12" fill="#1d1d1d" stroke="#333"/>
+    <text x="725" y="196" fill="#e6e6e4" font-size="18" text-anchor="middle">Deterministic SQL</text>
+    <text x="725" y="224" fill="#8a94a3" text-anchor="middle">PostgreSQL — structured</text>
+    <text x="725" y="246" fill="#8a94a3" text-anchor="middle">facts &amp; records</text>
+  </g>
+  <!-- branch: documents -->
+  <g font-size="16">
+    <rect x="590" y="415" width="270" height="120" rx="12" fill="#1d1d1d" stroke="#333"/>
+    <text x="725" y="461" fill="#e6e6e4" font-size="18" text-anchor="middle">Embedding search</text>
+    <text x="725" y="489" fill="#8a94a3" text-anchor="middle">pgvector — chunked</text>
+    <text x="725" y="511" fill="#8a94a3" text-anchor="middle">PDF documents</text>
+  </g>
+
+  <!-- synthesis + answers -->
+  <g font-size="16">
+    <rect x="930" y="150" width="210" height="120" rx="12" fill="#17251a" stroke="#3fae6a" stroke-width="1.3"/>
+    <text x="1035" y="200" fill="#8fe3ac" font-size="18" font-weight="600" text-anchor="middle">Cited answer</text>
+    <text x="1035" y="228" fill="#8a94a3" text-anchor="middle">grounded in sources</text>
+  </g>
+  <g font-size="16">
+    <rect x="930" y="415" width="210" height="120" rx="12" fill="#201a1a" stroke="#c7603f" stroke-width="1.3"/>
+    <text x="1035" y="465" fill="#e8a68c" font-size="18" font-weight="600" text-anchor="middle">"No evidence found"</text>
+    <text x="1035" y="493" fill="#8a94a3" text-anchor="middle">instead of hallucinating</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#5b6472" stroke-width="2" fill="none" marker-end="url(#wm-arrow)">
+    <path d="M250 343 L296 343"/>
+    <path d="M520 320 C560 320 560 210 586 210"/>
+    <path d="M520 366 C560 366 560 475 586 475"/>
+    <path d="M860 210 L926 210"/>
+    <path d="M860 475 L926 475"/>
+  </g>
+  <g fill="#6b7483" font-size="13">
+    <text x="548" y="250" text-anchor="middle">facts</text>
+    <text x="548" y="438" text-anchor="middle">documents</text>
+  </g>
+</svg>

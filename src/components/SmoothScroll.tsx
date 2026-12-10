@@ -6,8 +6,25 @@ let lenisRef: Lenis | null = null
 
 /* Jump to the top instantly (used on route change so a new page starts at 0). */
 export function scrollToTop() {
-  if (lenisRef) lenisRef.scrollTo(0, { immediate: true })
+  if (lenisRef) lenisRef.scrollTo(0, { immediate: true, force: true })
   else window.scrollTo(0, 0)
+}
+
+/* Ignore scrolling for a moment, so momentum from the previous page
+   doesn't carry into the page that just opened. */
+export function holdScroll(ms = 700) {
+  if (!lenisRef) return
+  const lenis = lenisRef
+  lenis.stop()
+  window.setTimeout(() => lenis.start(), ms)
+}
+
+/* Smooth-scroll to an element by id (native smooth scrollIntoView fights Lenis). */
+export function scrollToId(id: string) {
+  const el = document.getElementById(id)
+  if (!el) return
+  if (lenisRef) lenisRef.scrollTo(el, { offset: -80, lerp: 0.1 })
+  else el.scrollIntoView({ behavior: "smooth" })
 }
 
 /* Reset scroll to the top whenever the route path changes. */
