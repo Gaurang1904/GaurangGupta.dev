@@ -174,7 +174,7 @@ body[toggle-theme="dark"] {
   transform: scale(1);
 }
 
-/* ── Aura assistant — particle-sphere launcher + chat panel ── */
+/* ── AI clone — particle-sphere launcher + chat panel ── */
 .aura-fab {
   position: fixed;
   bottom: 18px;
@@ -298,11 +298,6 @@ body[toggle-theme="dark"] {
   border: 1px solid rgba(128, 128, 128, 0.14);
   border-bottom-left-radius: 4px;
 }
-.aura-sources {
-  margin-top: 6px !important;
-  font-size: 11px;
-  color: var(--color-text-secondary);
-}
 .aura-error { color: #e5484d; font-size: 12px; }
 .aura-input {
   display: flex;
@@ -310,19 +305,8 @@ body[toggle-theme="dark"] {
   padding: 12px;
   border-top: 1px solid rgba(128, 128, 128, 0.18);
 }
-.aura-input input {
-  flex: 1;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(128, 128, 128, 0.3);
-  background: transparent;
-  color: var(--color-text-primary);
-  font-family: var(--font-inter);
-  font-size: 14px;
-  outline: none;
-}
-.aura-input input:focus { border-color: var(--color-text-secondary); }
+.aura-dot { width: 10px; height: 10px; align-self: center; border-radius: 50%; background: var(--color-text-secondary); transition: transform 0.15s ease, background 0.15s ease; }
+.aura-dot.on { background: #30a46c; transform: scale(1.5); }
 .aura-input button {
   height: 40px;
   padding: 0 16px;

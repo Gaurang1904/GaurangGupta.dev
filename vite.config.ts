@@ -9,5 +9,7 @@ export default defineConfig({
       // crashes the dev-server file watcher. They don't need HMR anyway.
       ignored: ["**/public/**/*.pdf"],
     },
+    // Netlify functions (voice token) run under `netlify dev` on 8888; browse Vite directly.
+    proxy: { "/api": "http://localhost:8888" },
   },
 })
