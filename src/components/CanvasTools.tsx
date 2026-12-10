@@ -219,25 +219,66 @@ export function Toolbar({ t, theme, onToggle, onMenu }: { t: Tools; theme: "ligh
 
 /* No backend: composes an email in the visitor's mail app with the message filled in. */
 function MessagePanel({ onClose }: { onClose: () => void }) {
-  const [name, setName] = useState("")
+  const [from, setFrom] = useState("")
   const [text, setText] = useState("")
+  const [needEmail, setNeedEmail] = useState(false)
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
+  const form = useRef<HTMLFormElement>(null)
+  const email = useRef<HTMLInputElement>(null)
+  // Posts to Netlify Forms (form registered in index.html); Netlify emails it on
+  const send = async () => {
+    if (!text.trim() || status === "sending") return
+    // A reply address is required; ask for it instead of sending
+    if (!from.trim() || !email.current!.checkValidity()) {
+      setNeedEmail(true)
+      email.current!.focus()
+      return
+    }
+    setStatus("sending")
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "form-name": "contact", email: from.trim(), message: text }).toString(),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      setStatus("sent")
+      setTimeout(onClose, 1600)
+    } catch {
+      setStatus("error")
+    }
+  }
   return (
     <form
+      ref={form}
       className="cv-pop cv-msg"
-      onSubmit={(e) => {
-        e.preventDefault()
-        const subject = encodeURIComponent(`Hi from ${name.trim() || "your portfolio"}`)
-        window.location.href = `mailto:gauranggupta192004@gmail.com?subject=${subject}&body=${encodeURIComponent(text)}`
-        onClose()
+      aria-label="New message"
+      noValidate
+      onSubmit={(e) => { e.preventDefault(); send() }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send() }
       }}
     >
       <div className="cv-msg-head">
-        <span>Send me a message</span>
-        <button type="button" onClick={onClose} aria-label="Close">✕</button>
+        <span>New message</span>
+        <button type="button" onClick={onClose} aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
       </div>
-      <input placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
-      <textarea placeholder="What are you working on?" rows={4} value={text} onChange={(e) => setText(e.target.value)} required autoFocus />
-      <button type="submit" className="cv-msg-send" disabled={!text.trim()}>Send</button>
+      <label className="cv-msg-from">
+        <span>From</span>
+        <input ref={email} type="email" placeholder="you@example.com" value={from} onChange={(e) => { setFrom(e.target.value); setNeedEmail(false) }} autoFocus />
+      </label>
+      <textarea placeholder="What are you working on?" value={text} onChange={(e) => setText(e.target.value)} aria-label="Message" />
+      <div className="cv-msg-foot">
+        {status === "sent" ? <span className="cv-msg-ok" role="status">Sent. I'll get back to you soon.</span>
+          : status === "error" ? <span className="cv-msg-error" role="alert">Couldn't send. Try again in a bit.</span>
+          : needEmail ? <span className="cv-msg-error" role="alert">Add your email so I can reply.</span>
+          : <span className="cv-msg-hint"><kbd>Ctrl</kbd><kbd>↵</kbd> to send</span>}
+        <button type="submit" className="cv-msg-send" disabled={!text.trim() || status === "sending" || status === "sent"}>
+          {status === "sending" ? "Sending…" : status === "sent" ? "Sent" : "Send"}
+        </button>
+      </div>
     </form>
   )
 }

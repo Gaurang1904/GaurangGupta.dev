@@ -1,20 +1,20 @@
 import { useEffect } from "react"
 
-/* Tiny synthesized UI sounds: a soft tick when hovering anything clickable, a slightly
-   deeper tap on press. No audio files. Browsers only allow audio after the first click,
+/* Tiny synthesized UI sounds: a soft tick when hovering anything clickable, a tap on press,
+   and a two-note chirp for panels: rising when something opens, falling when it closes. No audio files. Browsers only allow audio after the first click,
    so hover ticks start once the visitor has clicked something. */
 
 const CLICKABLE = "a, button, [role='menuitem'], [role='button'], summary, label"
 
 let ctx: AudioContext | null = null
 
-function blip(freq: number, len: number, gain: number) {
+function blip(freq: number, len: number, gain: number, delay = 0, slide = 0.6) {
   if (!ctx || ctx.state !== "running") return
-  const t = ctx.currentTime
+  const t = ctx.currentTime + delay
   const o = ctx.createOscillator(), g = ctx.createGain()
   o.type = "sine"
   o.frequency.setValueAtTime(freq, t)
-  o.frequency.exponentialRampToValueAtTime(freq * 0.6, t + len)
+  o.frequency.exponentialRampToValueAtTime(freq * slide, t + len)
   g.gain.setValueAtTime(gain, t)
   g.gain.exponentialRampToValueAtTime(0.0001, t + len)
   o.connect(g).connect(ctx.destination)
@@ -34,7 +34,19 @@ export function useUiSounds() {
     const down = (e: PointerEvent) => {
       ctx ??= new AudioContext()
       if (ctx.state === "suspended") ctx.resume()
-      if ((e.target as Element).closest?.(CLICKABLE)) blip(700, 0.06, 0.06)
+      const el = (e.target as Element).closest?.(CLICKABLE)
+      if (!el) return
+      // Panel toggles (music, message, zoom) and close buttons get open/close chirps
+      const toggle = !el.closest(".cv-modes") && (el.hasAttribute("aria-expanded") || el.hasAttribute("aria-pressed"))
+      const isOpen = el.getAttribute("aria-expanded") === "true" || el.getAttribute("aria-pressed") === "true"
+      const closer = /^(Close|Deselect|Clear selection)$/.test(el.getAttribute("aria-label") ?? "")
+      if (closer || (toggle && isOpen)) {
+        blip(880, 0.07, 0.05, 0, 0.9)
+        blip(560, 0.09, 0.05, 0.06, 0.9) // high → low
+      } else if (toggle) {
+        blip(560, 0.07, 0.05, 0, 1.1)
+        blip(880, 0.09, 0.05, 0.06, 1.1) // low → high
+      } else blip(700, 0.06, 0.06)
     }
     window.addEventListener("pointerover", over)
     window.addEventListener("pointerdown", down)

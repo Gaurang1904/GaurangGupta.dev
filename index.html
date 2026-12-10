@@ -13,6 +13,11 @@
     />
   </head>
   <body>
+    <!-- Netlify finds forms by scanning the deployed HTML; this hidden copy registers the
+         React message panel's "contact" form so its submissions are accepted. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="email" /><textarea name="message"></textarea><input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

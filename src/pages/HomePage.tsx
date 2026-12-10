@@ -4,6 +4,8 @@ import { motion } from "framer-motion"
 import { scrollToId } from "../components/SmoothScroll"
 import { selectedWorks, experiences } from "../data/cms"
 
+const featured = selectedWorks[0] // FluxLLM
+
 export function HomePage() {
   const { hash } = useLocation()
 
@@ -44,16 +46,25 @@ export function HomePage() {
         </p>
       </div>
 
-      <h2 id="projects" className="cv-h" data-layer="Projects">Projects</h2>
-      {selectedWorks.map((w) => (
-        <Link key={w.link} to={w.link} className="cv-card" data-layer={w.title} data-depth="1">
-          <img src={w.thumbnail} alt="" loading="lazy" />
-          <div>
-            <div className="cv-card-title">{w.title}</div>
-            <div className="cv-card-tags">{w.tags}</div>
-          </div>
+      {/* One featured project; the rest live in the sidebar's Pages list */}
+      <h2 id="projects" className="cv-h" data-layer="Latest project">Latest project</h2>
+      <div className="cv-feature" data-layer={featured.title} data-depth="1">
+        <Link to={featured.link} className="cv-feature-shot" aria-label={featured.title}>
+          <img src={featured.thumbnail} alt="FluxLLM dashboard" loading="lazy" />
         </Link>
-      ))}
+        <div className="cv-feature-copy">
+          <span className="cv-feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 12h5l3-6 3 12 3-6h2" />
+            </svg>
+          </span>
+          <p>
+            <strong>One API for every LLM.</strong> FluxLLM routes requests across Groq, Gemini, Ollama and vLLM on
+            live cost and latency, with fallbacks and caching built in.
+          </p>
+          <Link to={featured.link} className="cv-feature-btn">View project <span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>
 
       <h2 id="experience" className="cv-h" data-layer="Experience">Experience</h2>
       <ul className="cv-jobs">

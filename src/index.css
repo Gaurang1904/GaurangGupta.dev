@@ -338,9 +338,9 @@ body[toggle-theme="dark"] {
 
 /* ── Availability badge dot — live pulse ── */
 @keyframes status-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(158, 255, 0, 0.55); }
-  70%  { box-shadow: 0 0 0 7px rgba(158, 255, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(158, 255, 0, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(217, 119, 87, 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(217, 119, 87, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 119, 87, 0); }
 }
 .status-dot {
   animation: status-pulse 2s infinite;
@@ -489,14 +489,14 @@ img {
   --cv-panel: rgb(240, 240, 238);
   --cv-hover: rgba(0, 0, 0, 0.06);
   --cv-border: rgba(0, 0, 0, 0.08);
-  --cv-accent: rgb(76, 140, 0);
+  --cv-accent: rgb(194, 94, 62);
 }
 html[toggle-theme="dark"],
 body[toggle-theme="dark"] {
   --cv-panel: rgb(17, 17, 17);
   --cv-hover: rgba(255, 255, 255, 0.07);
   --cv-border: rgba(255, 255, 255, 0.07);
-  --cv-accent: rgb(158, 255, 0);
+  --cv-accent: rgb(217, 119, 87);
 }
 
 
@@ -773,7 +773,7 @@ body[toggle-theme="dark"] {
   border-radius: 999px;
   height: 40px;
   background: var(--cv-accent);
-  color: #000;
+  color: #fff;
   box-shadow: 0 0 18px color-mix(in srgb, var(--cv-accent) 35%, transparent);
   font: inherit;
   font-size: 13px;
@@ -813,33 +813,96 @@ body[toggle-theme="dark"] {
 .cv-zoom-menu button:hover { background: var(--cv-hover); }
 .cv-zoom-menu hr { border: 0; border-top: 1px solid var(--cv-border); margin: 6px -8px; }
 
-.cv-msg { right: 0; width: 300px; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
-.cv-msg-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; }
-.cv-msg-head button { border: 0; background: none; color: var(--color-text-secondary); cursor: pointer; font-size: 13px; }
+/* Compose window: header, From row, message body, footer with shortcut hint + Send */
+.cv-msg {
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(395px, calc(100vw - 32px));
+  height: 345px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgb(10, 10, 10);
+}
+.cv-msg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid var(--cv-border);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cv-msg-head button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cv-hover);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.cv-msg-head button:hover { color: var(--color-text-primary); }
+.cv-msg-from {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 42px;
+  border-bottom: 1px solid var(--cv-border);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
 .cv-msg input, .cv-msg textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--cv-border);
-  background: var(--color-bg);
-  color: inherit;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
   font: inherit;
   font-size: 14px;
-  resize: none;
   outline: none;
+  resize: none;
 }
-.cv-msg input:focus, .cv-msg textarea:focus { border-color: var(--color-text-secondary); }
+.cv-msg textarea { padding: 12px 16px; line-height: 1.45; }
+.cv-msg ::placeholder { color: rgb(110, 110, 110); }
+.cv-msg-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 8px 8px 16px;
+  border-top: 1px solid var(--cv-border);
+}
+.cv-msg-hint { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--color-text-secondary); }
+.cv-msg-hint kbd {
+  min-width: 20px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--cv-hover);
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+}
+.cv-msg-hint kbd + kbd { margin-right: 4px; }
 .cv-msg-send {
-  height: 36px;
+  height: 32px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
   background: var(--cv-accent);
-  color: #000;
+  color: #fff;
   font: inherit;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
-.cv-msg-send:disabled { opacity: 0.4; cursor: default; }
+.cv-msg-send:disabled { opacity: 0.45; cursor: default; }
+html[toggle-theme="light"] .cv-msg,
+body[toggle-theme="light"] .cv-msg { background: var(--cv-panel); }
 
 /* Draw/Stamp overlay — scrolls with the page, only catches the pointer while a tool is on */
 .cv-ink {
@@ -877,28 +940,50 @@ body[toggle-theme="dark"] {
   font-weight: 400;
   color: var(--color-text-secondary);
 }
-.cv-card {
+/* Featured project: tall shot on the left, short pitch + button on the right */
+.cv-feature {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 18px;
-  align-items: center;
-  padding: 10px;
-  margin: 0 -10px;
-  border-radius: 10px;
-  color: inherit;
-  text-decoration: none;
+  grid-template-columns: minmax(0, 420px) minmax(150px, 190px);
+  gap: 20px;
+  width: min(640px, calc(100vw - var(--cv-offset, var(--cv-side-w)) - 160px));
 }
-.cv-card:hover { background: var(--cv-hover); }
-.cv-card img {
-  width: 120px;
-  height: 76px;
+.cv-feature-shot { display: block; height: 320px; overflow: hidden; }
+.cv-feature-shot img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--cv-border);
-  background: var(--cv-panel);
+  object-position: left top;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.cv-card-title { font-size: 16px; }
-.cv-card-tags { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+.cv-feature-shot:hover img { transform: scale(1.03); }
+.cv-feature-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.cv-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--cv-accent);
+  color: #fff;
+}
+.cv-home .cv-feature-copy p { margin: 22px 0 0; font-size: 14px; line-height: 1.4; color: var(--color-text-secondary); }
+.cv-feature-copy strong { color: var(--color-text-primary); font-weight: 600; }
+.cv-feature-btn {
+  margin-top: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--cv-border);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.cv-feature-btn:hover { background: var(--cv-hover); }
+@media (max-width: 860px) {
+  .cv-feature { grid-template-columns: 1fr; width: 100%; }
+  .cv-feature-shot { height: 220px; }
+  .cv-feature-btn { margin-top: 16px; }
+}
 .cv-jobs { list-style: none; padding: 0; margin: 0; }
 .cv-jobs li a {
   display: flex;
@@ -928,9 +1013,9 @@ body[toggle-theme="dark"] {
 }
 
 /* ── X-ray tool: drag a region; inside it the page is drawn as a wireframe ── */
-:root { --xr-line: rgba(0, 0, 0, 0.16); --xr-bar: rgba(0, 0, 0, 0.18); --xr-gap: rgb(76, 140, 0); }
+:root { --xr-line: rgba(0, 0, 0, 0.16); --xr-bar: rgba(0, 0, 0, 0.18); --xr-gap: rgb(194, 94, 62); }
 html[toggle-theme="dark"],
-body[toggle-theme="dark"] { --xr-line: rgba(255, 255, 255, 0.16); --xr-bar: rgba(255, 255, 255, 0.22); --xr-gap: rgb(158, 255, 0); }
+body[toggle-theme="dark"] { --xr-line: rgba(255, 255, 255, 0.16); --xr-bar: rgba(255, 255, 255, 0.22); --xr-gap: rgb(217, 119, 87); }
 
 .cv-xray { position: absolute; inset: 0; z-index: 26; cursor: crosshair; touch-action: none; }
 .cv-xregion { position: absolute; box-shadow: 0 0 0 1px var(--cv-accent); }
@@ -962,8 +1047,8 @@ body[toggle-theme="dark"] { --xr-line: rgba(255, 255, 255, 0.16); --xr-bar: rgba
   z-index: 1;
 }
 .cv-x-box > span { bottom: -10px; background: var(--color-text-primary); color: var(--color-bg); font-weight: 500; }
-.cv-x-gap > span { top: 50%; left: 12%; transform: translateY(-50%); background: var(--xr-gap); color: #000; }
-.cv-xsize { top: calc(100% + 6px); background: var(--cv-accent); color: #000; }
+.cv-x-gap > span { top: 50%; left: 12%; transform: translateY(-50%); background: var(--xr-gap); color: #fff; }
+.cv-xsize { top: calc(100% + 6px); background: var(--cv-accent); color: #fff; }
 .cv-xh {
   position: absolute;
   width: 7px;
@@ -1099,3 +1184,5 @@ body[toggle-theme="light"] .cv-music-card { box-shadow: 0 0 0 1px rgba(0, 0, 0, 
 /* Real Spotify embed that does the playback. It won't play off-screen, so it sits
    in place behind the card, invisible and click-through. */
 .cv-spotify { position: absolute; top: 0; right: 0; width: 300px; height: 80px; opacity: 0; pointer-events: none; z-index: -1; }
+.cv-msg-error { font-size: 13px; color: var(--cv-accent); }
+.cv-msg-ok { font-size: 13px; color: var(--color-text-primary); }
