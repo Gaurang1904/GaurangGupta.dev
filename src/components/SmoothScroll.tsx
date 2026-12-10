@@ -10,6 +10,14 @@ export function scrollToTop() {
   else window.scrollTo(0, 0)
 }
 
+/* Smooth-scroll to an element by id (native smooth scrollIntoView fights Lenis). */
+export function scrollToId(id: string) {
+  const el = document.getElementById(id)
+  if (!el) return
+  if (lenisRef) lenisRef.scrollTo(el, { offset: -80, lerp: 0.1 })
+  else el.scrollIntoView({ behavior: "smooth" })
+}
+
 /* Reset scroll to the top whenever the route path changes. */
 export function ScrollToTop() {
   const { pathname } = useLocation()
