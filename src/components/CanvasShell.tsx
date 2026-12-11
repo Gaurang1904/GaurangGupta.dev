@@ -292,6 +292,7 @@ export function CanvasShell({ theme, onToggle, children }: Props) {
         <XRay on={tools.tool === "xray"} />
       </div>
 
+      {navOpen && <div className="cv-scrim" onClick={() => setNavOpen(false)} />}
       <Toolbar t={tools} theme={theme} onToggle={onToggle} onMenu={() => setNavOpen((o) => !o)} />
 
     </div>

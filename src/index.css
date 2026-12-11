@@ -177,7 +177,7 @@ body[toggle-theme="dark"] {
 /* ── Aura assistant — particle-sphere launcher + chat panel ── */
 .aura-fab {
   position: fixed;
-  bottom: 18px;
+  bottom: 72px; /* clear of the Netlify badge */
   right: 20px;
   z-index: 300;
   width: 92px;
@@ -210,11 +210,11 @@ body[toggle-theme="dark"] {
 
 .aura-panel {
   position: fixed;
-  bottom: 124px;
+  bottom: 178px; /* above the lifted .aura-fab */
   right: 24px;
   z-index: 299;
   width: min(370px, calc(100vw - 32px));
-  height: min(500px, calc(100vh - 140px));
+  height: min(500px, calc(100vh - 200px));
   display: flex;
   flex-direction: column;
   background: var(--color-bg);
@@ -733,6 +733,7 @@ body[toggle-theme="dark"] {
   height: 40px;
   border-radius: 999px;
   background: var(--cv-pill);
+  transform: translateX(calc(var(--i, 0) * 42px));
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -914,7 +915,7 @@ body[toggle-theme="light"] .cv-msg { background: var(--cv-panel); }
   overflow: visible;
   pointer-events: none;
 }
-.cv-ink.on { pointer-events: auto; touch-action: none; }
+.cv-ink.on { pointer-events: auto; touch-action: none; user-select: none; }
 .cv-ink.tool-draw { cursor: crosshair; }
 .cv-ink.tool-stamp { cursor: copy; }
 .cv-ink path { fill: none; stroke: var(--cv-accent); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -922,7 +923,8 @@ body[toggle-theme="light"] .cv-msg { background: var(--cv-panel); }
 
 /* Sidebar footer links */
 .cv-links { border-top: 1px solid var(--cv-border); padding-top: 6px; }
-.cv-menu { display: none; }
+.cv-menu, .cv-fold { display: none; }
+.cv-scrim { position: fixed; inset: 0; z-index: 39; } /* phone pages panel: tap outside closes it */
 
 /* Homepage column */
 .cv-home {
@@ -1006,7 +1008,17 @@ body[toggle-theme="light"] .cv-msg { background: var(--cv-panel); }
   .cv-ruler, .cv-vruler { display: none; }
   .cv-canvas { padding-left: 0; }
   .cv-home { margin-left: 24px; }
-  .cv-toolbar { left: 16px; transform: none; }
+  /* Phones: the bar folds into one button at the bottom-left, opening upwards as a column
+     (keeps it clear of the "Powered by Netlify" badge free-plan sites get bottom-right) */
+  .cv-toolbar { left: 12px; transform: none; bottom: calc(20px + env(safe-area-inset-bottom)); flex-direction: column-reverse; border-radius: 26px; }
+  .cv-toolbar:not(.open) > :not(.cv-fold, .cv-msg, .cv-music) { display: none; }
+  .cv-fold { display: grid; color: var(--color-text-primary); }
+  .cv-modes { flex-direction: column; }
+  .cv-pill { transform: translateY(calc(var(--i, 0) * 42px)); }
+  .cv-clear { width: 40px; height: 40px; margin: 2px 0; padding: 0; font-size: 11px; line-height: 1.1; white-space: normal; }
+  .cv-msg { left: calc(100% + 10px); bottom: 0; transform: none; width: calc(100vw - 92px); }
+  .aura-panel { right: 16px; }
+  body:has(.cv-msg) .aura-fab { display: none; } /* would cover the message box */
   .cv-menu { display: grid; }
   .cv-zoom-wrap { display: none; }
   .cv-tip { display: none; }

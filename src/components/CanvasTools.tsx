@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { MusicPlayer } from "./MusicPlayer"
 import { penStart, penMove, penEnd } from "./useUiSounds"
 
@@ -90,7 +90,9 @@ export function Ink({ t }: { t: Tools }) {
       className={`cv-ink${active ? " on" : ""} tool-${t.tool}`}
       aria-hidden="true"
       onPointerDown={(e) => {
+        e.preventDefault() // no text selection or native drag, which would cancel the stroke
         if (t.tool === "draw") {
+          getSelection()?.removeAllRanges()
           e.currentTarget.setPointerCapture(e.pointerId)
           drawing.current = true
           penStart()
@@ -145,11 +147,14 @@ const ICON = {
   xray: "M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M9 9h6v6H9z",
   chevronDown: "M7 10l5 5 5-5",
   chevronUp: "M7 14l5-5 5 5",
+  tools: "M4.5 4.5h5.5v5.5H4.5zM14 4.5h5.5v5.5H14zM4.5 14h5.5v5.5H4.5zM14 14h5.5v5.5H14z",
+  close: "M6 6l12 12M18 6 6 18",
 }
 const MODES: Tool[] = ["pointer", "draw", "stamp", "xray"]
 
 export function Toolbar({ t, theme, onToggle, onMenu }: { t: Tools; theme: "light" | "dark"; onToggle: () => void; onMenu: () => void }) {
   const zoomRef = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState(false) // phones only: the bar folds into one button
 
   // Close the zoom menu on any outside click
   useEffect(() => {
@@ -163,11 +168,14 @@ export function Toolbar({ t, theme, onToggle, onMenu }: { t: Tools; theme: "ligh
   const hasInk = t.strokes.length > 0 || t.stamps.length > 0
 
   return (
-    <div className="cv-toolbar" role="toolbar" aria-label="Canvas tools">
-      <button className="cv-tool cv-menu" onClick={onMenu} aria-label="Toggle pages panel">☰</button>
+    <div className={`cv-toolbar${open ? " open" : ""}`} role="toolbar" aria-label="Canvas tools">
+      <button className="cv-tool cv-fold" onClick={() => setOpen((o) => !o)} aria-label={open ? "Close tools" : "Open tools"} aria-expanded={open}>
+        {svg(open ? ICON.close : ICON.tools)}
+      </button>
+      <button className="cv-tool cv-menu" onClick={() => { onMenu(); setOpen(false) }} aria-label="Toggle pages panel">☰</button>
       <div className="cv-modes">
-        {/* Sliding pill behind the active mode: 40px button + 2px gap per step */}
-        <span className="cv-pill" style={{ transform: `translateX(${MODES.indexOf(t.tool) * 42}px)` }} />
+        {/* Sliding pill behind the active mode: 40px button + 2px gap per step (sideways, or down on phones) */}
+        <span className="cv-pill" style={{ "--i": MODES.indexOf(t.tool) } as CSSProperties} />
         <ToolButton label="Pointer" keyHint="V" pressed={t.tool === "pointer"} onClick={() => t.setTool("pointer")}>
           {svg(ICON.pointer)}
         </ToolButton>
