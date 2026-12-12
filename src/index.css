@@ -213,8 +213,8 @@ body[toggle-theme="dark"] {
   bottom: 178px; /* above the lifted .aura-fab */
   right: 24px;
   z-index: 299;
-  width: min(370px, calc(100vw - 32px));
-  height: min(500px, calc(100vh - 200px));
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 200px);
   display: flex;
   flex-direction: column;
   background: var(--color-bg);
@@ -223,23 +223,18 @@ body[toggle-theme="dark"] {
   overflow: hidden;
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
 }
-.aura-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 14px 16px;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.18);
-}
-.aura-title { font-family: var(--font-grotesk); font-weight: 500; font-size: 16px; }
-.aura-sub { font-size: 12px; color: var(--color-text-secondary); flex: 1; }
 .aura-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 1;
   border: none;
   background: transparent;
   color: var(--color-text-secondary);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
-  padding: 0 2px;
+  padding: 2px 4px;
 }
 .aura-close:hover { color: var(--color-text-primary); }
 
@@ -262,63 +257,102 @@ body[toggle-theme="dark"] {
 }
 .aura-offline-cta { font-size: 12.5px; }
 .aura-offline a { color: var(--color-text-primary); text-decoration: underline; }
-.aura-messages {
-  flex: 1;
+.aura-error { color: #e5484d; font-size: 12px; text-align: center; margin: 0; }
+
+/* call card */
+.clone {
+  align-items: center;
+  gap: 12px;
+  padding: 22px 20px 16px;
+  text-align: center;
   overflow-y: auto;
-  padding: 16px;
+}
+.clone-stack {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.clone-title { margin: 2px 0 0; font-family: var(--font-grotesk); font-weight: 600; font-size: 24px; letter-spacing: -0.02em; }
+.clone-sub { margin: 0; max-width: 300px; font-size: 13.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.clone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.clone-pill b { font-weight: 600; }
+.clone-clock { color: var(--color-text-secondary); }
+.clone-led { width: 7px; height: 7px; border-radius: 50%; }
+.clone-led.wake { background: #f5a524; animation: clone-pulse 1.2s ease-in-out infinite; }
+.clone-led.live { background: #30a46c; }
+@keyframes clone-pulse { 50% { opacity: 0.3; } }
+
+.clone-wake { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--color-text-secondary); }
+.clone-count { font-family: var(--font-grotesk); font-weight: 600; font-size: 40px; line-height: 1.1; color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+
+/* LiveKit Aura visualizer (WebGL); the shader draws on a transparent canvas */
+.clone-aura { margin: -14px 0 -22px; pointer-events: none; }
+
+.clone-hints { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--color-text-secondary); }
+.clone-hints div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.clone-hints em {
+  font-style: normal;
+  padding: 5px 11px;
+  border: 1px dashed rgba(128, 128, 128, 0.4);
+  border-radius: 999px;
+}
+
+.clone-log {
+  align-self: stretch;
+  flex: 1;
+  min-height: 90px;
+  max-height: 220px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  text-align: left;
+  padding: 4px 2px;
 }
-.aura-empty {
-  margin: auto;
-  text-align: center;
-  color: var(--color-text-secondary);
-  font-size: 13px;
-  line-height: 1.5;
-  max-width: 230px;
-}
-.aura-msg {
-  max-width: 85%;
-  padding: 10px 13px;
-  border-radius: 14px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.aura-msg p { margin: 0; }
-.aura-msg--user {
-  align-self: flex-end;
-  background: var(--color-text-primary);
-  color: var(--color-bg);
-  border-bottom-right-radius: 4px;
-}
-.aura-msg--assistant {
-  align-self: flex-start;
-  background: rgba(128, 128, 128, 0.12);
-  border: 1px solid rgba(128, 128, 128, 0.14);
-  border-bottom-left-radius: 4px;
-}
-.aura-error { color: #e5484d; font-size: 12px; }
-.aura-input {
-  display: flex;
+.clone-ended { margin: 0; font-size: 11.5px; color: var(--color-text-secondary); text-align: center; }
+.clone-line p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.5; font-weight: 500; }
+.clone-line.interim { opacity: 0.6; }
+.clone-who { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.clone-who.clone { color: #3b82f6; }
+.clone-who.you { color: var(--color-text-secondary); }
+
+.clone-actions { display: flex; gap: 10px; justify-content: center; margin-top: 2px; }
+.clone-btn {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  padding: 12px;
-  border-top: 1px solid rgba(128, 128, 128, 0.18);
-}
-.aura-dot { width: 10px; height: 10px; align-self: center; border-radius: 50%; background: var(--color-text-secondary); transition: transform 0.15s ease, background 0.15s ease; }
-.aura-dot.on { background: #30a46c; transform: scale(1.5); }
-.aura-input button {
-  height: 40px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 10px;
-  background: var(--color-text-primary);
-  color: var(--color-bg);
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
   font-family: var(--font-inter);
-  font-size: 14px;
+  font-size: 14.5px;
+  font-weight: 600;
   cursor: pointer;
+  border: 1px solid transparent;
 }
-.aura-input button:disabled { opacity: 0.45; cursor: default; }
+.clone-btn:disabled { opacity: 0.45; cursor: default; }
+.clone-btn.primary { background: var(--color-text-primary); color: var(--color-bg); }
+.clone-btn.ghost { background: transparent; color: var(--color-text-primary); border-color: rgba(128, 128, 128, 0.35); }
+.clone-btn.ghost[aria-pressed="true"] { background: rgba(128, 128, 128, 0.15); }
+.clone-btn.end { background: #e5484d; color: #fff; }
+.clone-btn.end:hover { background: #dc3e42; }
+.clone-fine { margin: 0; max-width: 320px; font-size: 11px; line-height: 1.5; color: var(--color-text-secondary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .clone-led.wake { animation: none !important; }
+}
 
 /* ── Availability badge dot — live pulse ── */
 @keyframes status-pulse {

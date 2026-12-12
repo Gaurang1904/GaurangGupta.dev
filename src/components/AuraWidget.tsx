@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react"
+import { Suspense, lazy, useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { AuraChat } from "./AuraChat"
+// call panel + Aura shader load only when the panel is first opened
+const AuraChat = lazy(() => import("./AuraChat").then((m) => ({ default: m.AuraChat })))
 
 /*
   AI clone launcher — a rotating particle sphere rendered on <canvas>. Points sit
@@ -102,12 +103,8 @@ export function AuraWidget() {
             exit={{ opacity: 0, y: 18, scale: 0.97 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="aura-head">
-              <span className="aura-title">Gaurang</span>
-              <span className="aura-sub">AI clone</span>
-              <button className="aura-close" aria-label="Close call" onClick={() => setOpen(false)}>×</button>
-            </div>
-            <AuraChat />
+            <button className="aura-close" aria-label="Close call" onClick={() => setOpen(false)}>×</button>
+            <Suspense fallback={null}><AuraChat /></Suspense>
           </motion.div>
         )}
       </AnimatePresence>
