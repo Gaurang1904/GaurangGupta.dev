@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { AuraChat } from "./AuraChat"
 
 /*
-  Aura launcher — a rotating particle sphere rendered on <canvas>. Points sit
+  AI clone launcher — a rotating particle sphere rendered on <canvas>. Points sit
   on a fibonacci sphere, spin around Y, and scatter outward on hover. Particle
   color inherits the text color so it flips with the theme. Idle float + greet
   bounce come from CSS on the wrapper spans.
@@ -103,9 +103,9 @@ export function AuraWidget() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="aura-head">
-              <span className="aura-title">Aura</span>
-              <span className="aura-sub">ask about Gaurang</span>
-              <button className="aura-close" aria-label="Close chat" onClick={() => setOpen(false)}>×</button>
+              <span className="aura-title">Gaurang</span>
+              <span className="aura-sub">AI clone</span>
+              <button className="aura-close" aria-label="Close call" onClick={() => setOpen(false)}>×</button>
             </div>
             <AuraChat />
           </motion.div>
@@ -114,7 +114,7 @@ export function AuraWidget() {
 
       <button
         className="aura-fab"
-        aria-label={open ? "Close assistant" : "Open assistant"}
+        aria-label={open ? "Close AI clone" : "Talk to my AI clone"}
         onClick={() => setOpen((o) => !o)}
         onPointerEnter={() => setHover(1)}
         onPointerLeave={() => setHover(0)}

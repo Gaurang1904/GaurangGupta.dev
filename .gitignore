@@ -35,3 +35,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/
+
+# Local Netlify folder
+.netlify

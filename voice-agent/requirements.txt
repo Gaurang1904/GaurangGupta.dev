@@ -1,0 +1,2 @@
+livekit-agents[deepgram,elevenlabs,groq,silero]~=1.2
+python-dotenv
