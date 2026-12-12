@@ -1,2 +1,4 @@
-livekit-agents[deepgram,elevenlabs,groq,silero]~=1.2
+# pinned to the versions tested locally (agents 1.9.2 needs livekit==1.2.1)
+livekit-agents[deepgram,elevenlabs,groq,silero]==1.9.2
+livekit==1.2.1
 python-dotenv
