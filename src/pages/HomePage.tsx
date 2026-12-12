@@ -14,9 +14,6 @@ export function HomePage() {
   const { hash } = useLocation()
   const [mood, setMood] = useState(0)
 
-  // Warm the cache so the swap mid-drag doesn't flash.
-  useEffect(() => { PORTRAITS.slice(1).forEach(src => { new Image().src = src }) }, [])
-
   // Sidebar links like /#projects land here; scroll to the section once rendered.
   useEffect(() => {
     if (hash) scrollToId(hash.slice(1))
@@ -43,9 +40,27 @@ export function HomePage() {
           setMood(f > 0.9 ? 2 : f > 0.5 ? 1 : 0)
         }}
         onDragEnd={() => setMood(0)}
-        style={{ display: "inline-block", cursor: "grab", marginBottom: 48 }}
+        style={{ display: "inline-block", position: "relative", cursor: "grab", marginBottom: 48 }}
       >
-        <img src={PORTRAITS[mood]} alt="Gaurang Gupta" width={180} height={200} draggable={false} style={{ display: "block", objectFit: "cover" }} />
+        {/* All three stay mounted and crossfade, so swaps never flash or wait on a download. */}
+        {PORTRAITS.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={i === 0 ? "Gaurang Gupta" : ""}
+            aria-hidden={i > 0 || undefined}
+            width={180}
+            height={200}
+            draggable={false}
+            style={{
+              display: "block",
+              objectFit: "cover",
+              ...(i > 0 && { position: "absolute", inset: 0 }),
+              opacity: i === 0 || mood === i ? 1 : 0,
+              transition: "opacity 300ms ease",
+            }}
+          />
+        ))}
       </motion.div>
 
       <div id="intro" data-layer="Intro">
