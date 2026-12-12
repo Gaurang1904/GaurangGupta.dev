@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { motion } from "framer-motion"
 import { scrollToId } from "../components/SmoothScroll"
@@ -6,9 +6,16 @@ import { selectedWorks, experiences } from "../data/cms"
 
 const featured = selectedWorks[0] // Dealdesk
 
+// Portrait reacts to being dragged away: calm, shocked halfway to the screen edge, skull at the edge.
+const PORTRAITS = ["/profile.webp", "/profile-shocked.webp", "/profile-skull.webp"]
+
 
 export function HomePage() {
   const { hash } = useLocation()
+  const [mood, setMood] = useState(0)
+
+  // Warm the cache so the swap mid-drag doesn't flash.
+  useEffect(() => { PORTRAITS.slice(1).forEach(src => { new Image().src = src }) }, [])
 
   // Sidebar links like /#projects land here; scroll to the section once rendered.
   useEffect(() => {
@@ -27,9 +34,18 @@ export function HomePage() {
         drag
         dragSnapToOrigin
         whileDrag={{ cursor: "grabbing" }}
+        onDrag={(e, { offset }) => {
+          // How far toward the screen edge the pointer has travelled: 0 at grab point, 1 at the edge.
+          const { clientX: x, clientY: y } = e as PointerEvent
+          const fx = offset.x / (offset.x > 0 ? innerWidth - (x - offset.x) : x - offset.x)
+          const fy = offset.y / (offset.y > 0 ? innerHeight - (y - offset.y) : y - offset.y)
+          const f = Math.max(Math.abs(fx), Math.abs(fy))
+          setMood(f > 0.9 ? 2 : f > 0.5 ? 1 : 0)
+        }}
+        onDragEnd={() => setMood(0)}
         style={{ display: "inline-block", cursor: "grab", marginBottom: 48 }}
       >
-        <img src="/profile.webp" alt="Gaurang Gupta" width={180} height={200} draggable={false} style={{ display: "block", objectFit: "cover" }} />
+        <img src={PORTRAITS[mood]} alt="Gaurang Gupta" width={180} height={200} draggable={false} style={{ display: "block", objectFit: "cover" }} />
       </motion.div>
 
       <div id="intro" data-layer="Intro">
