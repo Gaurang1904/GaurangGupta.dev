@@ -45,15 +45,20 @@ async def entrypoint(ctx: agents.JobContext):
         else deepgram.TTS(model="aura-2-orion-en"),
         vad=silero.VAD.load(),
     )
+    closed = asyncio.Event()
+    session.on("close", lambda _: closed.set())  # caller hung up
     await session.start(room=ctx.room, agent=Clone())
     await session.generate_reply(
         instructions="Greet the visitor in one sentence as Gaurang's AI clone and ask what they'd like to know."
     )
 
-    # hard cap on call length to keep API spend bounded
-    await asyncio.sleep(MAX_CALL_SECONDS)
-    await session.say("That's our five minutes. Thanks for calling, and feel free to email me!", allow_interruptions=False)
-    ctx.shutdown()
+    # Hard cap on call length to keep API spend bounded. Return as soon as the caller leaves,
+    # so the job exits cleanly instead of being force-cancelled mid-teardown.
+    try:
+        await asyncio.wait_for(closed.wait(), MAX_CALL_SECONDS)
+    except asyncio.TimeoutError:
+        await session.say("That's our five minutes. Thanks for calling, and feel free to email me!", allow_interruptions=False)
+        ctx.shutdown()
 
 
 if __name__ == "__main__":
