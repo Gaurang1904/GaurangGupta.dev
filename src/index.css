@@ -1196,9 +1196,8 @@ html[toggle-theme="light"] .cv-music-card,
 body[toggle-theme="light"] .cv-music-card { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.12); }
 @media (max-width: 860px) { .cv-music { top: 12px; right: 12px; } }
 @media (prefers-reduced-motion: reduce) { .cv-vinyl, .cv-notes i { animation: none !important; } }
-/* Real Spotify embed that does the playback. It won't play off-screen, so it sits
-   in place behind the card, invisible and click-through. */
-.cv-spotify { position: absolute; top: 0; right: 0; width: 300px; height: 80px; opacity: 0; pointer-events: none; z-index: -1; }
+/* Real YouTube player that does the playback: sits behind the card, invisible and click-through */
+.cv-yt { position: absolute; top: 0; right: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; z-index: -1; }
 .cv-msg-error { font-size: 13px; color: var(--cv-accent); }
 .cv-msg-ok { font-size: 13px; color: var(--color-text-primary); }
 
@@ -1291,3 +1290,7 @@ html::-webkit-scrollbar { display: none; }
   .cv-works-page { padding: 60px 24px 40px; }
   .cv-works { grid-template-columns: 1fr; }
 }
+
+/* Snow that falls and piles up while music plays (Snow.tsx reads --snow) */
+.cv-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 44; pointer-events: none; --snow: rgba(150, 170, 195, 0.85); }
+html[toggle-theme="dark"] .cv-snow, body[toggle-theme="dark"] .cv-snow { --snow: rgba(255, 255, 255, 0.9); }
